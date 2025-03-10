@@ -11,9 +11,9 @@
 [[Ordering from JLCPCB]]                              
 [[Ordering from PCBWay]]                             
 
-# Example PCBs
+# Example PCB Configurations
 [[MBC1]]                              
 [[MBC3]]                              
 [[MBC3 (Multicart)]]                              
-[[MBC5]]                              
+[[MBC5 (Type A, SRAM)]]                              
 [[MBC5 (Multicart)]]                                                     
