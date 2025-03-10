@@ -13,7 +13,5 @@
 
 # Example PCB Configurations
 [[MBC1]]                              
-[[MBC3]]                              
-[[MBC3 (Multicart)]]                              
-[[MBC5]]                              
-[[MBC5 (Multicart)]]                                                     
+[[MBC3]]                                                           
+[[MBC5]]                                                                               
