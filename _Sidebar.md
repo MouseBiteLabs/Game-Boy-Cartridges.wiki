@@ -5,7 +5,7 @@
 # How to Program Games                         
 [[Using the OSCR]]      
 [[Using the GBxCart]]                             
-[[Using the T48 (Flash Boards)]]                             
+[[Using the T48]]                             
 
 # How to Order PCBs   
 [[Ordering from JLCPCB]]                              
