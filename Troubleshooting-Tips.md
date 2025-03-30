@@ -2,6 +2,16 @@
 
 Pretty much any issue you encounter can be explained by a missing solder joint, an unwanted solder bridge (especially between fine pitch pins), or a part that's in the wrong orientation. So spend time checking over all the parts and making sure they're in the right way (if they are polarized, there will be a pin 1 indicator on the board, usually a small triangle on the silkscreen) and check all solder joints. Even if a joint doesn't look problematic, it could have a hidden bridge or a hidden missing connection, so reflowing joints with lots of flux is usually a good idea.
 
+# My game shows a black bar instead of the "Nintendo" logo on the start-up screen
+
+You likely have not programmed your cart correctly. Try reprogramming it.
+
+# My game shows a garbled "Nintendo" log on the start-up screen
+
+Your cartridge connector inside your Game Boy may be dirty. Try the cartridge on another Game Boy if possible, or try another game in your Game Boy. You can also try taking the game out and putting it back in (do not blow on the cartridge).
+
+If this is not the case, and before you go cleaning the cart edge, refer to the first step. You may also have programmed it incorrectly as well.
+
 # My game does not allow the Game Boy to turn on at all (no power LED)
 
 This means there is a short circuit caused by the cartridge.
