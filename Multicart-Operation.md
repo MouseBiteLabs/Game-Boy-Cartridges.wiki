@@ -1,5 +1,7 @@
 Follow along with the <a href="https://github.com/MouseBiteLabs/Game-Boy-Cartridges/blob/main/MBC3%20Multicart/schematic.pdf">MBC3 multicart schematic</a> or the <a href="https://github.com/MouseBiteLabs/Game-Boy-Cartridges/blob/main/MBC5%20Multicart/schematic.pdf">MBC5 multicart schematic.</a>
 
+# Multicart Basics
+
 A byte is eight bits - corresponding to the eight digital pins D0 to D7. The address pins A0 to A21 determine how many bytes the EEPROM can hold in memory. There are 22 address pins on the 29F033, and they can be either 0 or 1 - therefore the EEPROM can hold 2^22, or 4,194,304, bytes total. Each byte is located at a different "address". Note that the ROM chip 29F033 is a 4 MB EEPROM - see where the 4 comes from? So, this should mean we can hold one 4 MB ROM file on the chip. But, we could also store two 2 MB ROMs, or four 1 MB ROMs, because those add up to 4 MB.
 
 If we want to hold 2 MB of data we only need 21 address pins, A0 through A20, because 2^21 is 2,097,152 - half of the total bytes with 22 address pins. **So omitting one address pin halves the amount of bytes the EEPROM can hold.** But we still have that extra address pin A21; the total space of the chip is *still* 4 MB. If we set A21 at 0 while programming the first game using address pins A0 through A20, then we can set it to 1 to use the rest of the available space on the chip for a second game. Then we simply toggle the A21 pin to 0 or 1 to switch games. These are typically referred to as "memory banks".
