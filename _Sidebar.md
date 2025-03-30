@@ -15,3 +15,9 @@
 [[MBC1]]                              
 [[MBC3]]                                                           
 [[MBC5]]                                                                               
+
+# Technical Information
+[[Pinout Explanations]]                              
+[[Battery Management Considerations]]                              
+[[Estimating Save Battery Life]]                              
+[[Multicart Operation]]                              
