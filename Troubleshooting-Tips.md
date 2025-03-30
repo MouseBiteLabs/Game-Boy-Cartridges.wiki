@@ -8,7 +8,7 @@ If they're on your board, check to make sure you have the switches/jumpers in th
 
 Check your coin cell battery voltage - it should read 3V or higher if it's fully charged. Sometimes, off-brand coin cell batteries will arrive nearly or completely dead. This has been the case for me in the past. I recommend only buying new parts from reputable sellers to reduce headaches.
 
-<a href="https://github.com/MouseBiteLabs/Game-Boy-Cartridges/wiki/Estimating-Save-Battery-Life"Also check the current coming out of the battery by measuring the voltage across the battery-series resistor</a>.
+<a href="https://github.com/MouseBiteLabs/Game-Boy-Cartridges/wiki/Estimating-Save-Battery-Life">Also check the current coming out of the battery by measuring the voltage across the battery-series resistor</a>.
 
 # The current coming out of my battery is high AND/OR the voltage on the SRAM is very low
 
