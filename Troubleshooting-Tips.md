@@ -12,6 +12,8 @@ Check your coin cell battery voltage - it should read 3V or higher if it's fully
 
 # The current coming out of my battery is high AND/OR the voltage on the SRAM is very low
 
-First thing you should do in this situation is make sure you've powered on your cartridge at least once. This can be done in a Game Boy, or in a programmer. The battery management IC may need to be initialized by applying main power at least once.
+As with the previous issue, make sure the save battery actually has a proper voltage and isn't actually dead.
 
-If this does not fix it, then go back and check to make sure everything is soldered properly and in the correct orientation.
+Next thing is to make sure you've powered on your cartridge at least once. This can be done in a Game Boy, or in a cart programmer. The battery management IC may need to be initialized by applying main power at least once.
+
+If this does not fix it, then go back and check to make sure everything is soldered properly and in the correct orientation, and are the proper values.
