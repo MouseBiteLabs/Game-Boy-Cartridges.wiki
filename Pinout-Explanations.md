@@ -92,7 +92,7 @@ Other pins include:
 - The RAM's /WE pin is connected to /WR on the cart edge (pin 3).
 - The RAM's /CE pin can be explained by viewing the <a href="https://github.com/MouseBiteLabs/Game-Boy-Cartridges/wiki/Battery-Management-Considerations">Battery Management</a> page.
 
-## Resources
+# Resources
 
 - <a href="http://www.devrs.com/gb/files/hardware.html">Jeff Frohwein's GameBoy Tech Page</a>
 - <a href="https://gbhwdb.gekkio.fi/">Game Boy Hardware Database</a>
