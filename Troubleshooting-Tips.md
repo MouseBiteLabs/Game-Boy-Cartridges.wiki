@@ -6,7 +6,7 @@ Pretty much any issue you encounter can be explained by a missing solder joint, 
 
 You likely have not programmed your cart correctly. Try reprogramming it.
 
-# My game shows a garbled "Nintendo" log on the start-up screen
+# My game shows a garbled "Nintendo" logo on the start-up screen
 
 Your cartridge connector inside your Game Boy may be dirty. Try the cartridge on another Game Boy if possible, or try another game in your Game Boy. You can also try taking the game out and putting it back in (do not blow on the cartridge).
 
