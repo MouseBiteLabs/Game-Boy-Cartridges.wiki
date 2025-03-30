@@ -2,7 +2,15 @@
 
 Pretty much any issue you encounter can be explained by a missing solder joint, an unwanted solder bridge (especially between fine pitch pins), or a part that's in the wrong orientation. So spend time checking over all the parts and making sure they're in the right way (if they are polarized, there will be a pin 1 indicator on the board, usually a small triangle on the silkscreen) and check all solder joints. Even if a joint doesn't look problematic, it could have a hidden bridge or a hidden missing connection, so reflowing joints with lots of flux is usually a good idea.
 
-# My game wont hold a save
+# My game does not allow the Game Boy to turn on at all (no power LED)
+
+This means there is a short circuit caused by the cartridge.
+
+Try taking the cartridge out and putting it back in. I mention in the repositories that sometimes the cart edge can become misaligned, and the tabs on the sides of the PCB are there to prevent that, but the issue can still happen occasionally especially with aftermarket shells.
+
+If this does not fix the issue, then refer to the first step. You likely have a solder bridge or a part in the wrong orientation.
+
+# My game won't hold a save
 
 If they're on your board, check to make sure you have the switches/jumpers in the correct position to get your game the correct amount of RAM space.
 
@@ -10,7 +18,7 @@ Check your coin cell battery voltage - it should read 3V or higher if it's fully
 
 <a href="https://github.com/MouseBiteLabs/Game-Boy-Cartridges/wiki/Estimating-Save-Battery-Life">Also check the current coming out of the battery by measuring the voltage across the battery-series resistor</a>.
 
-# The current coming out of my battery is high AND/OR the voltage on the SRAM is very low
+# The current coming out of my battery is high AND/OR the voltage on the SRAM is measuring very low
 
 As with the previous issue, make sure the save battery actually has a proper voltage and isn't actually dead.
 
