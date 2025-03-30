@@ -2,6 +2,8 @@
 
 Pretty much any issue you encounter will ultimately be explained by a missing solder joint, an unwanted solder bridge (especially between fine pitch pins), or a part that's in the wrong orientation. So spend time checking over all the parts and making sure they're in the right way (if they are polarized, there will be a pin 1 indicator on the board, usually a small triangle on the silkscreen) and check all solder joints. Even if a joint doesn't look problematic, it could have a hidden bridge or a hidden missing connection, so reflowing joints with lots of flux is usually a good idea.
 
+Also, many of my boards come with configuration options that you must set, and components that must be included or excluded based on the game you are trying to make. So please read over the assembly instructions again to make sure you have everything correct.
+
 # My game does not allow the Game Boy to turn on at all (no power LED)
 
 This means there is a short circuit caused by the cartridge.
