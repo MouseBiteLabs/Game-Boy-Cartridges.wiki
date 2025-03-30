@@ -1,5 +1,3 @@
-## Battery Management and Data Retention Considerations
-
 Ensuring current coming out of the battery is as minimal as possible while the Game Boy is turned off is crucial for long-lasting save data. The higher the current, the lower the battery life! But we need to do this without breaking compatibility with normal operation. So here are the things we need to keep in mind:
 
 1) SRAM must have continuous power to retain save data.
@@ -10,9 +8,7 @@ Ensuring current coming out of the battery is as minimal as possible while the G
 
 4) Operation while the voltage is ramping down after turning off the power switch must be restricted to prevent junk data from being written to cartridge RAM.
 
-Original MBC5 carts manage all of this with U4, which was (as far as I can tell) exclusively the MM1134 or BA6375. But with this board, you can also use battery management ICs MM1026 and BA6129, which were used on MBC1 and MBC3 carts. I'll go over the functional requirements here, and for convenience, I'll be using the MM numbers when talking about them.
-
-### SRAM Operational Background
+# SRAM Operational Background
 
 For most Game Boy games, there were two main sizes of SRAM chips used - 64 Kbit and 256 Kbit (further refered to as just 64K or 256K). The pinouts of these two types of chips are nearly identical: 
 
@@ -28,21 +24,27 @@ For 64K, /CE needs to be at VCC, *or* CE2 needs to be at GND for the current to 
 
 Games that have 64K SRAM can use the MBC5 for controlling the /CE pin for data access, and U4 (the MM chips) for keeping CE2 at GND when power was off. But for 256K SRAM, that CE2 pin isn't available anymore. As an example - for MBC1 games, if a cartridge had an MM1026 chip for battery management, the MBC1 was powered via of the battery as well, and had internal logic to keep /CE logic high when disabled. The MM1026 has a /CE output as well that will pull the output up to the battery voltage, however it *does not* have a way to allow the /CE pin to be accessed during normal gameplay. So the MBC1 needs to take care of both functions, but since it's powered from the battery when power is off, that means the battery life would be impacted. 
 
-Luckily, the /CE pin on 256K SRAM chips can be managed completely by the MM1134. And all MBC5 games used this chip, if it had battery-backed RAM. The MM1026 wasn't used at all. Using the MM1134 removed the requirement of keeping the MBC5 powered while the cartridge was off, if using larger than 64K RAM. Handy! But on my custom carts, I add in an extra bit of circuitry to allow you to do this with just an MM1026, or completely new off-the-shelf components without the need for a donor - just in case you have an MBC5 donor that doesn't have RAM on it. But before covering that, let's talk about the other important part of the battery backup system - how to properly and safely manage shifting between console power to battery power.
+Luckily, the /CE pin on 256K SRAM chips can be managed completely by the MM1134. And all MBC5 games used this chip, if it had battery-backed RAM. The MM1026 wasn't used at all, as far as I can tell. Using the MM1134 removed the requirement of keeping the MBC5 powered while the cartridge was off, if using larger than 64K RAM. Handy! But on my custom carts, I add in an extra bit of circuitry to allow you to do this with just an MM1026, or completely new off-the-shelf components without the need for a donor - just in case you have an MBC5 donor that doesn't have RAM on it. But before covering that, let's talk about the other important part of the battery backup system - how to properly and safely manage shifting between console power to battery power.
 
-### Reset IC - MM1026
+# Reset ICs
 
-When you turn the power switch off on a DMG, the voltage on the VCC supply will ramp down. However, the DMG CPU requires 5 V to operate properly. A sufficiently lower voltage supplying the CPU may cause erroneous operation on the I/O pins of the CPU, even for a brief period of time. This can corrupt data stored on the SRAM of the game cartridge, say if the CPU accidentally writes junk data to part of the memory. This is bad! 
+When you turn the power switch off on a DMG, the voltage on the VCC supply will ramp down. However, the DMG CPU requires 5 V to operate properly. A sufficiently lower voltage supplying the CPU may cause erroneous operation on the I/O pins of the CPU, even for a brief period of time. This can corrupt data stored on the SRAM of the game cartridge, say if the CPU accidentally writes junk data to part of the memory. This is bad!
 
-In order to prevent this, cartridges that have battery-backed SRAM on them use the battery management chip U4 to shut down operation of the CPU on pin 30 of the cart edge - the /RST (or /RESET) line. Asserting this to GND will stop all operation on the I/O pins, preventing corruption from occuring. According to the MM1026 datasheet, the /RESET output and CS output pins will be GND whenever voltage on the VCC pin is below 4.2V.
+In order to prevent this problem, Game Boy cartridges that have battery-backed SRAM on them use the battery management chip U4 to shut down operation of the CPU on pin 30 of the cart edge - the /RST (or /RESET) line. Asserting this to GND will stop all operation on the I/O pins, preventing corruption from occurring. On Game Boy carts, /RESET output and CS output pins will be pulled to GND whenever voltage on the VCC pin is below ~4.2V.
+
+Two main revisions of the battery management chip are used on cartridges, and are slightly different - the MM1026 and the MM1134.
+
+## Reset IC - MM1026
+
+The MM1026 is the battery management chip that was used more commonly early on in the Game Boy lifecycle.
 
 *Please note that the MM1026 has a /RESET output pin, but this is not the same as the Game Boy CPU /RESET input, the MBC1 /RESET input, or the cart edge /RST pin 30! I will call the MM1026's pin 2 the "Reset output pin" from now on for clarity.*
 
 ![image](https://github.com/MouseBiteLabs/Game-Boy-MBC1-Cartridge/assets/97127539/c3d14c7a-4695-4fc1-92df-16f425d90c79)
 
-It is also used to pull the memory mapper's /RESET input to GND as well. This is more important on boards that powered their MBC chips off of the battery (particularly MBC3) as it greatly reduces power consumption, but it also further prevents any junk data from being written to the SRAM during power-down.
+The MM1026 is also used to pull the *memory mapper's* /RESET input to GND as well. This is more important on boards that powered their MBC chips off of the battery (particularly MBC3) as it greatly reduces power consumption, but it also further prevents any junk data from being written to the SRAM during power-down.
 
-### Reset IC - MM1134
+## Reset IC - MM1134
 
 The MM1134 is nearly identical to the MM1026, with one distinct difference that's crucial for OEM MBC5 games. There is one extra input that was previously an unconnected pin on the MM1026 - the /Y input. This input is intended to be used with a RAM /CE signal. It controls the /CS output (pin 5) on the MM1134. See the schematic and timing diagram below:
 
@@ -52,7 +54,7 @@ Essentially, the /CS output will follow the /Y input, *unless* VCC is below the 
 
 *Note: If you ground the /Y input, then the MM1134 will act exactly like an MM1026.*
 
-### Open Collector Requirements on CPU /RESET Input
+## Open Collector Requirements on CPU /RESET Input
 
 One minor, but important, note that drives a few design choices - there are actually two outputs on the MM1026/MM134 that go low when power is below 4.2 V. One of them is open collector (pin 2, the "Reset output"), and one is instead driven high by an internal transistor or pulled low by an internal pull-down (pin 3, the "CS output"). This is important because it means *you cannot safely use the CS output pin to control the Game Boy's /RESET line.*
 
@@ -72,71 +74,61 @@ In conclusion, any output connected to the /RESET net on the Game Boy *must* be 
 
 *On the GBC, they added a chip that pulls the /RESET line to GND through an open collector output whenever the voltage on VCC drops below 3.5 V, instead of using the power switch to ground the input. If the DMG had this, maybe Nintendo wouldn't have needed these MM chips but could use something a bit simpler. But we must design cartridges with DMG compatibility in mind!* 
 
-## Battery Management Implementation Options
+# Battery Management Implementation Options
 
-Ok, with the background taken care of, I'll talk about how my MBC5 board manages all of this, and the different compatibility options. If you reference the schematic above, you will see three options for games that use SRAM:
-1) MM1134 ("Group A" components)
-2) MM1026 ("Group A" and "Group C" components)
-3) No donor MM chip ("Group B" components)
-
-### Using an MM Chip
+## Using an MM Chip
 
 For reference again, here is a pinout diagram of the MM1026 and MM1134.
 
 ![image](https://github.com/MouseBiteLabs/Game-Boy-MBC1-Cartridge/assets/97127539/fd0f15fb-96d5-4d6b-a1fa-3b0cd7466f58)
 
-And here is the section of the schematic for using one of these chips ("Group A" components).
-
-![image](https://github.com/MouseBiteLabs/Game-Boy-MBC5-Cartridge/assets/97127539/02d25858-d04c-4bd3-897d-0e26f476c40c)
-
-#### Creating the Battery-Backed Power Supply
+### Creating the Battery-Backed Power Supply
 
 The VOUT pin is a combination of the VCC and VBAT pins. VCC is connected to the Game Boy's 5V supply, and VBAT is connected to the battery (through a current-limiting resistor). When VCC drops below 3.3V during power-down, the MM chip switches VOUT to be supplied by VBAT instead of VCC. Conversely, when it passes above 3.3V during power-on, the MM chip switches VOUT to be supplied by VCC instead. This guarantees constant power to the SRAM to keep save data retained at all times, assuming the battery is not dead.
 
-#### Reset Pin Management
+### Reset Pin Management
 
-Because anything connected to the /RESET input pin on the cart edge must be open collector, the open collector output of the MM chip, pin 2, is connected to the /RESET cart edge pin (pin 30). The MBC's /RESET input, pin 13, is connected to the driven CS output of the MM chip, pin 3.
+Because anything connected to the /RESET input pin on the cart edge must be open collector, the open collector output of the MM chip, pin 2, is connected to the /RESET cart edge pin (pin 30). Generally, the MBC's /RESET input is connected to the driven CS output of the MM chip, pin 3.
 
-#### Controlling the SRAM /CE Pin (MM1134)
+### Controlling the SRAM /CE Pin (MM1134)
 
-The RAM_/CS output of the MBC5 is connected to the /Y input (pin 7) of the MM1134, and if SJ3 is bridged to connect it to RAM_/CS_G (as it should be when using an MM1134), the /CS output (pin 5) will be connected to the SRAM /CE input. As explained earlier, the state of the /CS output of the MM1134 is the same as the /Y input, unless VCC is below 4.2V, in which case the /CS output is pulled up to the VOUT voltage to satisfy low-current data retention requirements of the SRAM.
+The RAM_/CS output of the MBC can be connected to the /Y input (pin 7) of the MM1134, and the /CS output (pin 5) can then be connected to the SRAM /CE input. As explained earlier, the state of the /CS output of the MM1134 is the same as the /Y input, unless VCC is below 4.2V, in which case the /CS output is pulled up to the VOUT voltage to satisfy low-current data retention requirements of the SRAM.
 
-#### Controlling the SRAM /CE Pin (MM1026)
+### Controlling the SRAM /CE Pin (MM1026)
 
-Because the MM1026 does not have the gated /CS output functionality, and the MBC5 is not powered by the battery on my cart design, we need to add the function back with some external components, which I have labelled as "Group C" components in the schematic.
+On some carts with the MM1026, Nintendo opted to keep the MBC powered on the battery in order to control the RAM's /CE pin to keep it in low power mode. But this inherently caused a higher current draw from the battery, and thus lower battery life (even if this is somewhat inconsequential - the MBC1 and MBC5 are quite efficient). Because the MM1026 does not have the gated /CS output functionality, if you want to keep the MBC chip *off* of the battery power, you need to add the function back with some external components. Below is an example of the method I use on the MBC5 carts to do this.
 
 ![image](https://github.com/MouseBiteLabs/Game-Boy-MBC5-Cartridge/assets/97127539/191c1c0b-0448-41c6-85b2-a94e8411c637)
 
-As a reminder: RAM_/CS connects to the MBC5's RAM_/CS output pin, RAM_/CS_G connects to the SRAM's /CE input, and VCC_SRAM connects to the MM1026 VOUT pin.
+In this schematic, RAM_/CS connects to the MBC5's RAM_/CS output pin, RAM_/CS_G connects to the SRAM's /CE input, and VCC_SRAM connects to the MM1026 VOUT pin.
 
 - When the CS output is driven low (when VCC is below 4.2V), conduction between the drain and source of Q2 will be off; the RAM_/CS_G net will be pulled up to the battery-backed voltage via R7, no matter what RAM_/CS is doing.
 - When the CS output is driven high (when VCC is above 4.2V), conduction between the drain and source of Q1 is allowed; RAM_/CS_G will follow the RAM_/CS output, which will allow the MBC5 to control the SRAM /CE input.
 
 Thus, this circuit essentially adds the MM1134's gated /CS output functionality back into the circuit.
 
-### Using Brand New Components
+## Using Brand New Components
 
-If you do not have one of these MM chips, as you can only typically get them from donor Game Boy cartridges and not all games use them, you can achieve the same results using commercially-available components. In order to do so, you need to populate "Group B" components which features the TPS3613 - a Texas Instruments chip that is almost identical to the MM1134, with a few minor differences.
-
-![image](https://github.com/MouseBiteLabs/Game-Boy-MBC5-Cartridge/assets/97127539/44fd110a-8cf6-4293-ba6f-ae321d27b7c0)
+If you do not have one of these MM chips, as you can only typically get them from donor Game Boy cartridges and not all games use them, you can achieve the same results using commercially-available components. In order to do so, you can use the TPS3613 - a Texas Instruments chip that is almost identical to the MM1134, with a few minor differences.
 
 Here is the timing diagram from the TPS3613 datasheet, showing the relations between the inputs and outputs of the chip.
 
 ![image](https://github.com/MouseBiteLabs/Game-Boy-MBC1-Cartridge/assets/97127539/6c6149f9-d40f-4ec4-b151-b59f4dcc069b)
 
-#### Creating the Battery-Backed Power Supply
+### Creating the Battery-Backed Power Supply
 
 Like the MM chips, VOUT is created by VCC or VBAT. But instead of a hard internal threshold, the output of this pin is determined by the voltage on the SENSE pin. If the voltage on SENSE is above an internal set voltage of 1.15 V (shown as VIT in the diagram), VOUT is equivalent to VCC. When the SENSE voltage drops below VIT, and when VCC drops below VBAT, VOUT switches over to being powered by VBAT instead.
 
 The voltage on SENSE is determined by the voltage divider made with R9 and R10. The MM chips have an internal threshold of 4.2 V for determining that the power is going off and the /RESET outputs should be asserted to protect the RAM from spurious writes. So for this design, I'll stick to that threshold.
 
-#### Reset Pin Management
+### Reset Pin Management
 
 The /RESET and RESET outputs of the TPS3613 are push-pull. This is slightly inconvenient, because it means you cannot directly connect them to the /RST pin on the cart edge (pin 30), because as discussed earlier, any connection to this pin must be open collector. So, we just have to make it open collector (or in this case, open drain). Adding Q1, an N-channel MOSFET, achieves this. 
 
-- When voltage on the SENSE pin is above the internal 1.15V threshold, the /RESET output pin is asserted high allowing the MBC5 to function, and the RESET output pin is asserted low. This will keep Q1 off and allow /RST, pin 30 on the cart edge, to float.
-- When voltage on the SENSE pin drops below the internal 1.15V threshold, the /RESET output pin is asserted low turning off the MBC5, and the RESET output pin is asserted high. This will turn Q1 on, and pull pin 30 on the cart edge to GND. Note that the positive RESET output follows the voltage on the VDD pin, so once the 5V supply on the Game Boy depletes, Q1 will be off again, but since there will be no power to the MBC5, this doesn't make a difference.
+- When voltage on the SENSE pin is above the internal 1.15V threshold, the /RESET output pin is asserted high allowing the MBC to function, and the RESET output pin is asserted low. This will keep Q1 off and allow /RST, pin 30 on the cart edge, to float.
+- When voltage on the SENSE pin drops below the internal 1.15V threshold, the /RESET output pin is asserted low turning off the MBC, and the RESET output pin is asserted high. This will turn Q1 on, and pull pin 30 on the cart edge to GND. Note that the positive RESET output follows the voltage on the VDD pin, so once the 5V supply on the Game Boy depletes, Q1 will be off again. 
+  - If your MBC chip is not powered on the battery, this won't make a difference since there will be no power to the MBC. But if you are using an MBC3 with the RTC function, you need to keep the MBC3 powered on the entire time. In this case, you can use the /CEOUT pin (with /CEIN tied to GND) to act as an alternative to the positive RESET output, as this will remain powered even after VDD is removed.
 
-#### Controlling the SRAM /CE Pin
+### Controlling the SRAM /CE Pin
 
 The /CEIN input and /CEOUT output pins of the TPS3613 act exactly like the /Y input and /CS output pins of the MM1134 - /CEOUT will follow /CEIN as long as the voltage on the SENSE pin is above 1.15V. So the RAM_/CS output is wired similarly to the MM1134 implementation.
