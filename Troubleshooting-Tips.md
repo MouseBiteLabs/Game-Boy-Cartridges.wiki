@@ -10,7 +10,7 @@ You likely have not programmed your cart correctly. Try reprogramming it.
 
 Your cartridge connector inside your Game Boy may be dirty. Try the cartridge on another Game Boy if possible, or try another game in your Game Boy. You can also try taking the game out and putting it back in (do not blow on the cartridge).
 
-If this is not the case, and before you go cleaning the cart edge, refer to the first step. You may also have programmed it incorrectly as well.
+If this is not the case, and before you go cleaning the cart edge, refer to the first step. You may also have programmed it incorrectly, or with a corrupt ROM file.
 
 # My game does not allow the Game Boy to turn on at all (no power LED)
 
