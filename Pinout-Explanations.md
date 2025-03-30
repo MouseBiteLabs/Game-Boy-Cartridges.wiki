@@ -33,7 +33,7 @@ Other pins include:
 - The ROM's /WE pin, which was not on original cartridges, is normally connected to either the /WR cart edge pin or cart edge pin 31 for programming with a cart flasher.
 - The RAM's /OE pin is connected to the /RD pin on the cart edge (pin 4).
 - The RAM's /WE pin is connected to /WR on the cart edge (pin 3).
-- The RAM's /CE pin can be explained by viewing the <a href="https://github.com/MouseBiteLabs/Game-Boy-Cartridges/wiki/Battery-Management-Considerations">Battery Management</a> page
+- The RAM's /CE pin can be explained by viewing the <a href="https://github.com/MouseBiteLabs/Game-Boy-Cartridges/wiki/Battery-Management-Considerations">Battery Management</a> page.
 
 # MBC3 Cartridge
 
@@ -62,7 +62,7 @@ Other pins include:
 - The ROM's /WE pin, which was not on original cartridges, is normally connected to either the /WR cart edge pin or cart edge pin 31 for programming with a cart flasher.
 - The RAM's /OE pin is connected to the /RD pin on the cart edge (pin 4).
 - The RAM's /WE pin is connected to /WR on the cart edge (pin 3).
-- The RAM's /CE pin can be explained by viewing the <a href="https://github.com/MouseBiteLabs/Game-Boy-Cartridges/wiki/Battery-Management-Considerations">Battery Management</a> page
+- The RAM's /CE pin can be explained by viewing the <a href="https://github.com/MouseBiteLabs/Game-Boy-Cartridges/wiki/Battery-Management-Considerations">Battery Management</a> page.
 
 # MBC5 Cartridge
 
@@ -90,7 +90,7 @@ Other pins include:
 - The ROM's /WE pin, which was not on original cartridges, is normally connected to either the /WR cart edge pin or cart edge pin 31 for programming with a cart flasher.
 - The RAM's /OE pin is connected to the /RD pin on the cart edge (pin 4).
 - The RAM's /WE pin is connected to /WR on the cart edge (pin 3).
-- The RAM's /CE pin can be explained by viewing the <a href="https://github.com/MouseBiteLabs/Game-Boy-Cartridges/wiki/Battery-Management-Considerations">Battery Management</a> page
+- The RAM's /CE pin can be explained by viewing the <a href="https://github.com/MouseBiteLabs/Game-Boy-Cartridges/wiki/Battery-Management-Considerations">Battery Management</a> page.
 
 ## Resources
 
