@@ -1,3 +1,5 @@
+Note: The resistor R8 does not appear in these images - in v1.1 (and any possible later revisions) you must populate R8 for all builds.
+
 # SRAM with MM1026
 
 ![mbc1_MM1026](https://github.com/user-attachments/assets/4293245a-3afd-4f31-ac65-2720948f050b)
